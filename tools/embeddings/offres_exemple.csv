@@ -1,0 +1,4 @@
+id,texte
+OFFRE-FICTIVE-1,"Nous recherchons un alternant développeur full-stack. Vous participerez aux cérémonies de l'équipe : daily, sprint planning et rétrospective. Vous développerez des API REST avec Spring Boot et une interface Angular. Vous écrirez des requêtes pour notre base PostgreSQL."
+OFFRE-FICTIVE-2,"Rejoignez notre équipe data en alternance. Vous construirez des tableaux de bord pour les équipes métier à partir de données de ventes. Vous automatiserez des traitements en Python. Une première expérience avec Git est un plus."
+OFFRE-FICTIVE-3,"Alternance en ingénierie DevOps. Vous conteneuriserez nos applications et automatiserez les pipelines de build et de déploiement. Vous travaillerez au quotidien avec les développeurs et le product owner pour livrer par petites itérations."
