@@ -54,3 +54,10 @@ Thumbs.db
 *.nav
 *.snm
 *.synctex.gz
+
+# Fichiers de travail privés : feuilles d'annotation, base de collecte, journaux (ADR-011)
+*.db
+journal.txt
+*_PRIVE.csv
+*_PRIVE.xlsx
+voisinages_*.csv
