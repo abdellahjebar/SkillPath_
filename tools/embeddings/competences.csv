@@ -1,0 +1,11 @@
+id,competence
+C1,Travailler avec des méthodes agiles (Scrum)
+C2,Concevoir et interroger une base de données relationnelle (SQL)
+C3,Développer des applications web côté serveur en Java (Spring Boot)
+C4,Développer des interfaces web (Angular)
+C5,Déployer des applications avec des conteneurs (Docker)
+C6,Mettre en place l'intégration et la livraison continues (CI/CD)
+C7,Analyser des données et produire des tableaux de bord
+C8,Travailler en équipe et communiquer avec les parties prenantes
+C9,Rédiger des spécifications fonctionnelles et recueillir les besoins
+C10,Développer des applications en Python
