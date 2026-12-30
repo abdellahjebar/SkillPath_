@@ -44,12 +44,28 @@ public final class SyntheticDatasetGenerator {
     public static void main(String[] args) throws IOException {
         Options options = parseOptions(args);
         Dataset dataset = generate(options.seed());
+        String json = toJson(dataset) + "\n";
+        if (options.check()) {
+            Path output = options.output();
+            if (!Files.exists(output)) {
+                throw new IllegalStateException("Fichier synthetique absent : " + output);
+            }
+            String current = Files.readString(output, StandardCharsets.UTF_8);
+            if (!current.equals(json)) {
+                throw new IllegalStateException(
+                        "Le fichier synthetique est obsolete : relancer le generateur avec "
+                                + "--seed " + options.seed() + " --output " + output);
+            }
+            System.out.printf("Jeu synthetique verifie : %s (graine %d, %d offres retenues)%n",
+                    output.toAbsolutePath().normalize(), dataset.seed(), dataset.segment().offerCount());
+            return;
+        }
         Path output = options.output();
         Path parent = output.getParent();
         if (parent != null) {
             Files.createDirectories(parent);
         }
-        Files.writeString(output, toJson(dataset) + "\n", StandardCharsets.UTF_8);
+        Files.writeString(output, json, StandardCharsets.UTF_8);
         System.out.printf("Jeu synthetique genere : %s (graine %d, %d enregistrements, %d offres retenues)%n",
                 output.toAbsolutePath().normalize(), dataset.seed(), dataset.offers().size(),
                 dataset.segment().offerCount());
@@ -147,6 +163,7 @@ public final class SyntheticDatasetGenerator {
     private static Options parseOptions(String[] args) {
         long seed = DEFAULT_SEED;
         Path output = DEFAULT_OUTPUT;
+        boolean check = false;
         for (int i = 0; i < args.length; i++) {
             switch (args[i]) {
                 case "--seed" -> {
@@ -161,10 +178,11 @@ public final class SyntheticDatasetGenerator {
                     }
                     output = Path.of(args[i]);
                 }
+                case "--check" -> check = true;
                 default -> throw new IllegalArgumentException("Option inconnue : " + args[i]);
             }
         }
-        return new Options(seed, output);
+        return new Options(seed, output, check);
     }
 
     record Skill(String id, String label) {
@@ -211,6 +229,6 @@ public final class SyntheticDatasetGenerator {
     private record SkillDefinition(String id, String label, int mentionCount, String retainedAlias) {
     }
 
-    private record Options(long seed, Path output) {
+    private record Options(long seed, Path output, boolean check) {
     }
 }

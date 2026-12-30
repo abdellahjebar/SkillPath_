@@ -7,6 +7,8 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.time.LocalDate;
 import java.time.YearMonth;
 import java.util.List;
@@ -25,6 +27,18 @@ class SyntheticDatasetGeneratorTest {
 
     private static final long SEED = 20261124L;
     private static final String SQL_ID = "esco:598de5b0-5b58-4ea7-8058-a4bc4d18c742";
+
+    @Test
+    void leFichierVersionneEstExactementLeResultatDeLaGraine() throws Exception {
+        Path output = Path.of("dev-data", "examples", "jeu-synthetique.json");
+        assertThat(output).exists();
+
+        String committed = Files.readString(output, StandardCharsets.UTF_8);
+        String generated = SyntheticDatasetGenerator.toJson(
+                SyntheticDatasetGenerator.generate(SEED)) + "\n";
+
+        assertThat(committed).isEqualTo(generated);
+    }
 
     @Test
     void laMemeGraineProduitLeMemeJson() throws Exception {

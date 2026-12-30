@@ -17,6 +17,16 @@ Depuis `backend`, avec Java 25 :
   org.codehaus.mojo:exec-maven-plugin:3.5.0:java
 ```
 
+Pour verifier que le fichier versionne n'a pas diverge sans le modifier :
+
+```bash
+./mvnw -B -DskipTests test-compile \
+  -Dexec.classpathScope=test \
+  -Dexec.mainClass=fr.skillpath.devdata.SyntheticDatasetGenerator \
+  '-Dexec.args=--seed 20261124 --output dev-data/examples/jeu-synthetique.json --check' \
+  org.codehaus.mojo:exec-maven-plugin:3.5.0:java
+```
+
 Le generateur est un outil de test, pas un composant du serveur. La graine fixe produit 102
 enregistrements fictifs : 100 offres admissibles et dedoublonnees pour le segment, une candidate
 sous le seuil de 200 caracteres et un doublon exclu. `offerCount` vaut donc 100. Les longueurs
